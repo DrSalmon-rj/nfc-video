@@ -14,7 +14,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 | --- | --- |
 | `index.html` | 单视频自动播放页面（毛玻璃卡片，按 `?v=视频id` 切换视频） |
 | `videos.js` | 视频配置（每个视频的 id、文件路径） |
-| `videos/` | 放视频文件和封面图 |
+| `videos/` | 放网页使用的 H.264 视频文件和封面图 |
 | `assets/` | 背景图 `background.jpg`，替换同名文件即可更换背景 |
 | `.nojekyll` | 让 GitHub Pages 原样提供文件，不做 Jekyll 处理 |
 | `README.md` | 本说明 |
@@ -30,7 +30,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
      defaultId: "lcr1",
      videos: [
        { id: "lcr1", src: "videos/lcr1-h264.mp4" },
-       { id: "video-2", src: "videos/2.mp4" }
+       { id: "lcr2", src: "videos/lcr2.mp4" }
      ]
    };
    ```
@@ -47,12 +47,19 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 
 ### 多张 NFC 卡对应不同视频
 
-每张卡写入带 `?v=视频id` 的网址即可。例如：
+当前共配置 9 个视频，每张卡写入带 `?v=视频id` 的网址即可：
 
-| 卡片想播放的视频 | 视频 id | 写入 NFC 的网址 |
-| --- | --- | --- |
-| 当前视频 | `lcr1` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr1` |
-| 视频 2（示例） | `video-2` | `https://drsalmon-rj.github.io/nfc-video/?v=video-2` |
+| 视频 ID | 写入 NFC 的网址 |
+| --- | --- |
+| `lcr1` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr1` |
+| `lcr2` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr2` |
+| `lcr3` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr3` |
+| `lcr4` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr4` |
+| `lcr5` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr5` |
+| `lcr6` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr6` |
+| `lcr7` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr7` |
+| `lcr8` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr8` |
+| `lcr9` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr9` |
 
 - 不带 `?v=` 的 `https://drsalmon-rj.github.io/nfc-video/` 会播放 `defaultId` 指定的视频。
 - 只要 `id` 不变，以后替换视频文件不用重新写卡；只有改 `id` 才需要重写。

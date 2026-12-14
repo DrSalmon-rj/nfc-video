@@ -4,8 +4,7 @@
  * 每张 NFC 卡写入的网址是：
  *   https://drsalmon-rj.github.io/nfc-video/?v=视频id
  *
- * 例如：
- *   https://drsalmon-rj.github.io/nfc-video/?v=lcr1
+ * 例如：https://drsalmon-rj.github.io/nfc-video/?v=lcr1
  *
  * 不带 ?v= 的网址播放 defaultId 指定的视频。
  * 只要 id 不变，之后替换视频文件不用重写 NFC 卡。
@@ -20,9 +19,14 @@ window.NFC_VIDEOS = {
   siteTitle: "我的视频",
   defaultId: "lcr1",
   videos: [
-    { id: "lcr1", src: "videos/lcr1-h264.mp4" }
-
-    // 添加第二个视频后，对应卡片写 ?v=video-2：
-    // { id: "video-2", src: "videos/2.mp4" },
+    { id: "lcr1", src: "videos/lcr1-h264.mp4" },
+    { id: "lcr2", src: "videos/lcr2.mp4" },
+    { id: "lcr3", src: "videos/lcr3.mp4" },
+    { id: "lcr4", src: "videos/lcr4-h264.mp4" },
+    { id: "lcr5", src: "videos/lcr5.mp4" },
+    { id: "lcr6", src: "videos/lcr6.mp4" },
+    { id: "lcr7", src: "videos/lcr7.mp4" },
+    { id: "lcr8", src: "videos/lcr8.mp4" },
+    { id: "lcr9", src: "videos/lcr9.mp4" }
   ]
 };
