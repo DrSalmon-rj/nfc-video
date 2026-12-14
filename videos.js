@@ -20,7 +20,8 @@ window.NFC_VIDEOS = {
   siteTitle: "我的视频",
   subtitle: "扫码即可观看",
   videos: [
-    // 例：
-    // { title: "视频 1", description: "视频简介", src: "videos/1.mp4" },
+    { title: "视频 1", src: "videos/lcr1.MP4" }
+    // 继续添加：
+    // { title: "视频 2", src: "videos/2.mp4" },
   ]
 };
