@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="format-detection" content="telephone=no">
+  <title>我的视频</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%236ee7f7' stroke-width='4'/%3E%3Cpath d='M28 23l16 9-16 9z' fill='%236ee7f7'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a14;
+      --text: #eef2ff;
+      --muted: #97a3c2;
+      --accent: #6ee7f7;
+      --accent-2: #a78bfa;
+      --card: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(1000px 600px at 15% -10%, rgba(110, 231, 247, 0.14), transparent 60%),
+        radial-gradient(900px 600px at 100% 0%, rgba(167, 139, 250, 0.16), transparent 55%),
+        radial-gradient(800px 500px at 50% 110%, rgba(59, 130, 246, 0.1), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 52px) clamp(16px, 4vw, 32px) 48px;
+    }
+
+    .hero { padding: clamp(8px, 2vw, 24px) 0 clamp(24px, 4vw, 40px); }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff 20%, #b8c4ff 60%, #6ee7f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2.4vw, 17px);
+      overflow-wrap: anywhere;
+    }
+
+    .count {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 18px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: clamp(16px, 2.5vw, 24px);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(110, 231, 247, 0.35);
+      }
+    }
+
+    .player {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      background: #000;
+    }
+
+    .player video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      background: #000;
+    }
+
+    .player .error {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: #0a0d18;
+    }
+
+    .player.failed video { display: none; }
+
+    .card-body { padding: 16px 18px 18px; }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(16px, 2.2vw, 18px);
+      font-weight: 650;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .index {
+      flex: none;
+      padding: 2px 8px;
+      border: 1px solid rgba(110, 231, 247, 0.25);
+      border-radius: 8px;
+      background: rgba(110, 231, 247, 0.08);
+      color: var(--accent);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .desc {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .empty {
+      margin-top: 8px;
+      padding: clamp(32px, 8vw, 72px) 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+    }
+
+    .empty svg {
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .empty h2 {
+      margin: 16px 0 8px;
+      font-size: 20px;
+    }
+
+    .empty p {
+      max-width: 480px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #dbe4ff;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      color: #6f7b99;
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">NFC Video</div>
+      <h1 id="siteTitle">我的视频</h1>
+      <p id="siteSubtitle" class="sub"></p>
+      <span id="count" class="count" hidden></span>
+    </header>
+
+    <main>
+      <section id="gallery" class="gallery" aria-label="视频列表"></section>
+
+      <section id="empty" class="empty" hidden>
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="8" y="14" width="48" height="36" rx="7" stroke="currentColor" stroke-width="3"/>
+          <path d="M27 24l14 8-14 8V24z" fill="currentColor"/>
+        </svg>
+        <h2>还没有配置视频</h2>
+        <p>
+          把视频文件放进 <code>videos/</code> 文件夹，然后按说明在
+          <code>videos.js</code> 中添加条目，刷新页面即可。
+        </p>
+      </section>
+
+      <noscript>
+        <div class="empty">
+          <h2>需要启用 JavaScript</h2>
+          <p>请开启 JavaScript 后刷新页面，才能显示视频列表。</p>
+        </div>
+      </noscript>
+    </main>
+
+    <footer>
+      <span>NFC 扫码播放</span>
+      <span id="year"></span>
+    </footer>
+  </div>
+
+  <script src="videos.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var cfg = window.NFC_VIDEOS || {};
+      var videos = Array.isArray(cfg.videos)
+        ? cfg.videos.filter(function (v) { return v && typeof v.src === "string" && v.src.trim(); })
+        : [];
+
+      var siteTitle = (typeof cfg.siteTitle === "string" && cfg.siteTitle.trim()) || "我的视频";
+      document.title = siteTitle;
+      document.getElementById("siteTitle").textContent = siteTitle;
+
+      var subtitleEl = document.getElementById("siteSubtitle");
+      if (typeof cfg.subtitle === "string" && cfg.subtitle.trim()) {
+        subtitleEl.textContent = cfg.subtitle.trim();
+      } else {
+        subtitleEl.hidden = true;
+      }
+
+      var gallery = document.getElementById("gallery");
+      var empty = document.getElementById("empty");
+      var countEl = document.getElementById("count");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if (!videos.length) {
+        empty.hidden = false;
+        return;
+      }
+
+      countEl.textContent = "共 " + videos.length + " 个视频";
+      countEl.hidden = false;
+
+      videos.forEach(function (item, i) {
+        var title = (typeof item.title === "string" && item.title.trim())
+          ? item.title.trim()
+          : "视频 " + (i + 1);
+
+        var card = document.createElement("article");
+        card.className = "card";
+
+        var player = document.createElement("div");
+        player.className = "player";
+
+        var video = document.createElement("video");
+        video.controls = true;
+        video.preload = "metadata";
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.setAttribute("aria-label", title);
+        if (typeof item.poster === "string" && item.poster.trim()) {
+          video.poster = item.poster.trim();
+        }
+        video.src = item.src.trim();
+
+        var errorEl = document.createElement("div");
+        errorEl.className = "error";
+        errorEl.hidden = true;
+        errorEl.textContent = "视频加载失败，请检查文件路径或视频格式（推荐 MP4 / H.264）。";
+
+        video.addEventListener("error", function () {
+          player.classList.add("failed");
+          errorEl.hidden = false;
+        });
+
+        player.appendChild(video);
+        player.appendChild(errorEl);
+        card.appendChild(player);
+
+        var body = document.createElement("div");
+        body.className = "card-body";
+
+        var head = document.createElement("div");
+        head.className = "card-head";
+
+        var h2 = document.createElement("h2");
+        h2.textContent = title;
+
+        var index = document.createElement("span");
+        index.className = "index";
+        index.textContent = String(i + 1).padStart(2, "0");
+
+        head.appendChild(h2);
+        head.appendChild(index);
+        body.appendChild(head);
+
+        if (typeof item.description === "string" && item.description.trim()) {
+          var desc = document.createElement("p");
+          desc.className = "desc";
+          desc.textContent = item.description.trim();
+          body.appendChild(desc);
+        }
+
+        card.appendChild(body);
+        gallery.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
