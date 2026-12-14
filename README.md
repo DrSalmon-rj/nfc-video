@@ -12,44 +12,51 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.html` | 视频页面（自适应手机 / 电脑，无需联网加载其他资源） |
-| `videos.js` | 视频列表配置，你只需要改这个文件 |
+| `index.html` | 单视频页面（毛玻璃卡片，按 `?v=视频id` 切换视频） |
+| `videos.js` | 视频配置（每个视频的 id、标题、文件路径） |
 | `videos/` | 放视频文件和封面图 |
+| `assets/` | 背景图 `background.jpg`，替换同名文件即可更换背景 |
 | `.nojekyll` | 让 GitHub Pages 原样提供文件，不做 Jekyll 处理 |
 | `README.md` | 本说明 |
 
-## 一、添加你的视频
+## 一、添加视频
 
-1. 把视频放进 `videos/` 目录，例如 `videos/1.mp4`。
-2. 用记事本打开 `videos.js`，在 `videos: [ ... ]` 里添加条目：
+1. 把视频放进 `videos/` 目录，例如 `videos/2.mp4`。
+2. 用记事本打开 `videos.js`，按下面格式添加：
 
    ```js
    window.NFC_VIDEOS = {
      siteTitle: "我的视频",
-     subtitle: "扫码即可观看",
+     defaultId: "lcr1",
      videos: [
-       {
-         title: "视频 1",
-         description: "这里是视频简介",
-         src: "videos/1.mp4",
-         poster: "videos/1.jpg"
-       },
-       {
-         title: "视频 2",
-         src: "videos/2.mp4"
-       }
+       { id: "lcr1", title: "视频 1", src: "videos/lcr1-h264.mp4" },
+       { id: "video-2", title: "视频 2", src: "videos/2.mp4" }
      ]
    };
    ```
 
-   - `title`：视频标题
+   - `id`：这个视频的唯一 ID，建议只用小写英文、数字和连字符
+   - `title`：页面显示的标题
    - `description`：可选简介
    - `src`：视频文件路径（相对路径）
    - `poster`：可选封面图路径
+   - `defaultId`：访问不带 `?v=` 的网址时默认播放的视频
 
 3. 直接双击 `index.html` 即可在电脑上预览。
 
 **视频格式建议：** MP4 容器 + H.264 视频 + AAC 音频。手机拍的 MOV 或 HEVC 视频建议先转成 MP4/H.264，兼容性最好。文件名建议只用英文、数字和连字符。
+
+### 多张 NFC 卡对应不同视频
+
+每张卡写入带 `?v=视频id` 的网址即可。例如：
+
+| 卡片想播放的视频 | 视频 id | 写入 NFC 的网址 |
+| --- | --- | --- |
+| 视频 1 | `lcr1` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr1` |
+| 视频 2（示例） | `video-2` | `https://drsalmon-rj.github.io/nfc-video/?v=video-2` |
+
+- 不带 `?v=` 的 `https://drsalmon-rj.github.io/nfc-video/` 会播放 `defaultId` 指定的视频。
+- 只要 `id` 不变，以后改标题或替换视频文件都不用重新写卡；只有改 `id` 才需要重写。
 
 ## 二、部署（不用买服务器）
 
@@ -104,7 +111,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
    - 容量
    - 是否显示可写
 2. 进入 **「写入」** 页面 → **「添加记录」** → 选择 **「URL / 网址」**。
-3. 填入完整网址，例如 `https://<你的GitHub用户名>.github.io/nfc-video/`（带上 `https://` 和末尾斜杠），保存记录。
+3. 填入这张卡对应视频的完整网址，例如 `https://drsalmon-rj.github.io/nfc-video/?v=lcr1`（带上 `https://`，`/` 和 `?v=` 都保留）；不带 `?v=` 的网址也可以，会播放默认视频。
 4. 点击 **「写入」**，把 iPhone 顶部贴近标签并保持不动，直到提示写入成功。
 5. 用**另一部手机**的相机 / NFC 测试，或直接打开该网址测试。
    - iPhone XS / XR 及更新机型：锁屏后靠近标签即可弹出网址。
@@ -129,7 +136,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 检查视频路径和大小写；确认视频是 MP4/H.264/AAC；确认托管地址能直接访问该视频文件（浏览器打开 `https://<你的GitHub用户名>.github.io/nfc-video/videos/1.mp4` 应该能下载或播放）。
 
 **以后换视频还要重新写标签吗？**
-不用。只要网址不变，换 `videos/` 里的文件或改 `videos.js` 即可；只有改网址才需要重写标签。
+不用。只要 `id` 不变，换 `videos/` 里的文件、改标题或改文件路径都可以，卡片网址保持不变；只有改 `id` 时才需要重写。
 
 **要改网址怎么办？**
 标签可写的话，用 NFC Tools 重新写入新网址即可。也可以让旧网址做 301 跳转，这样不用动标签。

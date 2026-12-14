@@ -3,288 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070a14">
+  <meta name="theme-color" content="#d8c5be">
   <meta name="format-detection" content="telephone=no">
-  <title>我的视频</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%236ee7f7' stroke-width='4'/%3E%3Cpath d='M28 23l16 9-16 9z' fill='%236ee7f7'/%3E%3C/svg%3E">
+  <title>视频</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/background.jpg">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #070a14;
-      --text: #eef2ff;
-      --muted: #97a3c2;
-      --accent: #6ee7f7;
-      --accent-2: #a78bfa;
-      --card: rgba(255, 255, 255, 0.045);
-      --line: rgba(255, 255, 255, 0.1);
-      --radius: 20px;
+      color-scheme: light;
+      --ink: #1d1d1f;
+      --ink-2: rgba(60, 60, 67, 0.72);
+      --glass: rgba(255, 255, 255, 0.7);
+      --line: rgba(255, 255, 255, 0.7);
+      --radius: 30px;
     }
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-
     html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      min-height: 100svh;
+      background: #cdb9b3;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      background:
-        radial-gradient(1000px 600px at 15% -10%, rgba(110, 231, 247, 0.14), transparent 60%),
-        radial-gradient(900px 600px at 100% 0%, rgba(167, 139, 250, 0.16), transparent 55%),
-        radial-gradient(800px 500px at 50% 110%, rgba(59, 130, 246, 0.1), transparent 60%),
-        var(--bg);
-      background-attachment: fixed;
+      text-rendering: optimizeLegibility;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: clamp(20px, 4vw, 52px) clamp(16px, 4vw, 32px) 48px;
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #cdb9b3 url("assets/background.jpg") center 30% / cover no-repeat;
     }
 
-    .hero { padding: clamp(8px, 2vw, 24px) 0 clamp(24px, 4vw, 40px); }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .kicker::before {
+    .backdrop::after {
       content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.1) 100%),
+        radial-gradient(120% 95% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.18) 100%);
     }
 
-    h1 {
-      margin: 14px 0 10px;
-      font-size: clamp(30px, 6vw, 48px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      font-weight: 800;
-      background: linear-gradient(120deg, #ffffff 20%, #b8c4ff 60%, #6ee7f7);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      overflow-wrap: anywhere;
-    }
-
-    .sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(14px, 2.4vw, 17px);
-      overflow-wrap: anywhere;
-    }
-
-    .count {
-      display: inline-flex;
+    .stage {
+      position: relative;
+      z-index: 1;
+      display: flex;
       align-items: center;
-      margin-top: 18px;
-      padding: 6px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-      gap: clamp(16px, 2.5vw, 24px);
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(32px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
     }
 
     .card {
-      background: var(--card);
+      width: min(780px, 92vw);
+      padding: 12px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      background: var(--glass);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      -webkit-backdrop-filter: blur(32px) saturate(170%);
+      backdrop-filter: blur(32px) saturate(170%);
+      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(110, 231, 247, 0.35);
-      }
-    }
-
-    .player {
+    .video-frame {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 180px;
+      overflow: hidden;
+      min-height: 200px;
+      border-radius: 20px;
       background: #000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
     }
 
-    .player video {
+    .video-frame video {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 78vh;
+      max-height: 70vh;
+      max-height: 70svh;
       background: #000;
+      object-fit: contain;
     }
 
-    .player .error {
+    .video-frame.failed video { visibility: hidden; }
+
+    .video-error {
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 24px;
-      text-align: center;
-      color: var(--muted);
+      background: rgba(0, 0, 0, 0.72);
+      color: rgba(255, 255, 255, 0.86);
       font-size: 14px;
-      background: #0a0d18;
+      text-align: center;
     }
 
-    .player.failed video { display: none; }
+    .meta { padding: 16px 10px 10px; }
 
-    .card-body { padding: 16px 18px 18px; }
-
-    .card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card h2 {
+    .meta h1 {
       margin: 0;
-      font-size: clamp(16px, 2.2vw, 18px);
-      font-weight: 650;
-      line-height: 1.4;
+      font-size: clamp(18px, 2.6vw, 22px);
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       overflow-wrap: anywhere;
     }
 
-    .index {
-      flex: none;
-      padding: 2px 8px;
-      border: 1px solid rgba(110, 231, 247, 0.25);
-      border-radius: 8px;
-      background: rgba(110, 231, 247, 0.08);
-      color: var(--accent);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .desc {
-      margin: 8px 0 0;
-      color: var(--muted);
+    .description {
+      margin: 7px 0 0;
+      color: var(--ink-2);
       font-size: 14px;
+      line-height: 1.5;
       overflow-wrap: anywhere;
     }
 
-    .empty {
-      margin-top: 8px;
-      padding: clamp(32px, 8vw, 72px) 24px;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
+    .glass-message {
+      width: min(420px, 88vw);
+      padding: 36px 28px;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--glass);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
       text-align: center;
+      -webkit-backdrop-filter: blur(32px) saturate(170%);
+      backdrop-filter: blur(32px) saturate(170%);
+      animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    .empty svg {
-      width: 56px;
-      height: 56px;
-      color: var(--accent);
-      opacity: 0.9;
-    }
-
-    .empty h2 {
-      margin: 16px 0 8px;
+    .glass-message h1 {
+      margin: 0;
       font-size: 20px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .empty p {
-      max-width: 480px;
-      margin: 0 auto;
-      color: var(--muted);
+    .glass-message p {
+      margin: 10px 0 0;
+      color: var(--ink-2);
       font-size: 14px;
+      line-height: 1.55;
     }
 
-    code {
-      padding: 1px 6px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #dbe4ff;
-      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-      font-size: 0.92em;
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      margin-top: 20px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 44px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      color: #6f7b99;
-      font-size: 12px;
+    @media (hover: hover) {
+      .button:hover { background: #333336; }
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      .card, .glass-message { background: rgba(255, 255, 255, 0.92); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+      .card, .glass-message { animation: none; }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 10px; border-radius: 26px; }
+      .video-frame { border-radius: 18px; }
+      .meta { padding: 14px 8px 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="kicker">NFC Video</div>
-      <h1 id="siteTitle">我的视频</h1>
-      <p id="siteSubtitle" class="sub"></p>
-      <span id="count" class="count" hidden></span>
-    </header>
+  <div class="backdrop" aria-hidden="true"></div>
 
-    <main>
-      <section id="gallery" class="gallery" aria-label="视频列表"></section>
+  <main class="stage">
+    <section id="card" class="card" hidden>
+      <div id="videoFrame" class="video-frame">
+        <video id="player" controls playsinline webkit-playsinline preload="metadata"></video>
+        <div id="videoError" class="video-error" hidden>视频加载失败，请刷新后重试。</div>
+      </div>
+      <div class="meta">
+        <h1 id="title"></h1>
+        <p id="description" class="description" hidden></p>
+      </div>
+    </section>
 
-      <section id="empty" class="empty" hidden>
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="8" y="14" width="48" height="36" rx="7" stroke="currentColor" stroke-width="3"/>
-          <path d="M27 24l14 8-14 8V24z" fill="currentColor"/>
-        </svg>
-        <h2>还没有配置视频</h2>
-        <p>
-          把视频文件放进 <code>videos/</code> 文件夹，然后按说明在
-          <code>videos.js</code> 中添加条目，刷新页面即可。
-        </p>
-      </section>
+    <section id="empty" class="glass-message" hidden>
+      <h1>还没有视频</h1>
+      <p>请在 videos.js 里添加视频后再刷新页面。</p>
+    </section>
 
-      <noscript>
-        <div class="empty">
-          <h2>需要启用 JavaScript</h2>
-          <p>请开启 JavaScript 后刷新页面，才能显示视频列表。</p>
-        </div>
-      </noscript>
-    </main>
+    <section id="notFound" class="glass-message" hidden>
+      <h1>找不到这个视频</h1>
+      <p>这张卡片的网址可能写错了。</p>
+      <a class="button" href="./">播放默认视频</a>
+    </section>
 
-    <footer>
-      <span>NFC 扫码播放</span>
-      <span id="year"></span>
-    </footer>
-  </div>
+    <noscript>
+      <div class="glass-message">
+        <h1>需要启用 JavaScript</h1>
+        <p>请开启 JavaScript 后刷新页面。</p>
+      </div>
+    </noscript>
+  </main>
 
   <script src="videos.js"></script>
   <script>
@@ -292,98 +238,92 @@
       "use strict";
 
       var cfg = window.NFC_VIDEOS || {};
-      var videos = Array.isArray(cfg.videos)
-        ? cfg.videos.filter(function (v) { return v && typeof v.src === "string" && v.src.trim(); })
-        : [];
+      var raw = Array.isArray(cfg.videos) ? cfg.videos : [];
+      var siteTitle = (typeof cfg.siteTitle === "string" && cfg.siteTitle.trim()) || "视频";
 
-      var siteTitle = (typeof cfg.siteTitle === "string" && cfg.siteTitle.trim()) || "我的视频";
-      document.title = siteTitle;
-      document.getElementById("siteTitle").textContent = siteTitle;
+      var card = document.getElementById("card");
+      var empty = document.getElementById("empty");
+      var notFound = document.getElementById("notFound");
+      var videoFrame = document.getElementById("videoFrame");
+      var player = document.getElementById("player");
+      var videoError = document.getElementById("videoError");
+      var titleEl = document.getElementById("title");
+      var descEl = document.getElementById("description");
 
-      var subtitleEl = document.getElementById("siteSubtitle");
-      if (typeof cfg.subtitle === "string" && cfg.subtitle.trim()) {
-        subtitleEl.textContent = cfg.subtitle.trim();
-      } else {
-        subtitleEl.hidden = true;
+      function deriveId(src, index) {
+        var file = src.split("/").pop() || "";
+        var base = file.replace(/\.[^.]+$/, "");
+        var id = base.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        return id || ("video-" + (index + 1));
       }
 
-      var gallery = document.getElementById("gallery");
-      var empty = document.getElementById("empty");
-      var countEl = document.getElementById("count");
-
-      document.getElementById("year").textContent = new Date().getFullYear();
+      var videos = raw.filter(function (item) {
+        return item && typeof item.src === "string" && item.src.trim();
+      }).map(function (item, index) {
+        var src = item.src.trim();
+        var explicitId = item.id !== undefined && item.id !== null ? String(item.id).trim() : "";
+        return {
+          id: explicitId || deriveId(src, index),
+          title: (typeof item.title === "string" && item.title.trim()) || ("视频 " + (index + 1)),
+          description: typeof item.description === "string" ? item.description.trim() : "",
+          src: src,
+          poster: typeof item.poster === "string" ? item.poster.trim() : ""
+        };
+      });
 
       if (!videos.length) {
+        document.title = siteTitle;
         empty.hidden = false;
         return;
       }
 
-      countEl.textContent = "共 " + videos.length + " 个视频";
-      countEl.hidden = false;
-
-      videos.forEach(function (item, i) {
-        var title = (typeof item.title === "string" && item.title.trim())
-          ? item.title.trim()
-          : "视频 " + (i + 1);
-
-        var card = document.createElement("article");
-        card.className = "card";
-
-        var player = document.createElement("div");
-        player.className = "player";
-
-        var video = document.createElement("video");
-        video.controls = true;
-        video.preload = "metadata";
-        video.setAttribute("playsinline", "");
-        video.setAttribute("webkit-playsinline", "");
-        video.setAttribute("aria-label", title);
-        if (typeof item.poster === "string" && item.poster.trim()) {
-          video.poster = item.poster.trim();
+      function findVideo(id) {
+        var key = String(id || "").trim().toLowerCase();
+        if (!key) return null;
+        for (var i = 0; i < videos.length; i++) {
+          if (videos[i].id.toLowerCase() === key) return videos[i];
         }
-        video.src = item.src.trim();
+        return null;
+      }
 
-        var errorEl = document.createElement("div");
-        errorEl.className = "error";
-        errorEl.hidden = true;
-        errorEl.textContent = "视频加载失败，请检查文件路径或视频格式（推荐 MP4 / H.264）。";
+      var params = new URLSearchParams(window.location.search);
+      var requestedId = params.get("v");
+      var current = null;
 
-        video.addEventListener("error", function () {
-          player.classList.add("failed");
-          errorEl.hidden = false;
-        });
-
-        player.appendChild(video);
-        player.appendChild(errorEl);
-        card.appendChild(player);
-
-        var body = document.createElement("div");
-        body.className = "card-body";
-
-        var head = document.createElement("div");
-        head.className = "card-head";
-
-        var h2 = document.createElement("h2");
-        h2.textContent = title;
-
-        var index = document.createElement("span");
-        index.className = "index";
-        index.textContent = String(i + 1).padStart(2, "0");
-
-        head.appendChild(h2);
-        head.appendChild(index);
-        body.appendChild(head);
-
-        if (typeof item.description === "string" && item.description.trim()) {
-          var desc = document.createElement("p");
-          desc.className = "desc";
-          desc.textContent = item.description.trim();
-          body.appendChild(desc);
+      if (requestedId) {
+        current = findVideo(requestedId);
+        if (!current) {
+          document.title = "找不到视频";
+          notFound.hidden = false;
+          return;
         }
+      } else {
+        current = findVideo(cfg.defaultId) || videos[0];
+      }
 
-        card.appendChild(body);
-        gallery.appendChild(card);
+      document.title = current.title === siteTitle ? siteTitle : current.title + " · " + siteTitle;
+      titleEl.textContent = current.title;
+
+      if (current.description) {
+        descEl.textContent = current.description;
+        descEl.hidden = false;
+      } else {
+        descEl.hidden = true;
+      }
+
+      if (current.poster) {
+        player.poster = current.poster;
+      }
+
+      player.addEventListener("error", function () {
+        videoFrame.classList.add("failed");
+        videoError.hidden = false;
       });
+
+      player.src = current.src;
+      player.setAttribute("aria-label", current.title);
+      player.load();
+      card.hidden = false;
     })();
   </script>
 </body>

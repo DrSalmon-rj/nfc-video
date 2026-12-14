@@ -1,27 +1,29 @@
 /*
- * ─────────────────────────────────────────────────────────────
- *  视频网页配置
- * ─────────────────────────────────────────────────────────────
- * 1. 把视频文件放到本站的 videos/ 目录，例如 videos/1.mp4
- * 2. 在下面的 videos 数组里添加一条记录：
+ * 视频配置
  *
- *      { title: "视频标题", description: "可选简介", src: "videos/1.mp4", poster: "videos/1.jpg" }
+ * 每张 NFC 卡写入的网址是：
+ *   https://drsalmon-rj.github.io/nfc-video/?v=视频id
  *
- *    - title:       显示在视频下方的标题
- *    - description: 可选，显示在标题下面的简介
- *    - src:         视频文件的相对路径（推荐 MP4 / H.264 + AAC）
- *    - poster:      可选，视频封面图路径
+ * 例如：
+ *   https://drsalmon-rj.github.io/nfc-video/?v=lcr1
  *
- * 3. 保存后刷新页面即可。
+ * 不带 ?v= 的网址播放 defaultId 指定的视频。
+ * 只要 id 不变，之后改标题或替换视频文件都不用重写 NFC 卡。
  *
- * 注意：路径区分大小写，建议文件名只用英文、数字和连字符。
+ * 字段：
+ *   id          唯一 ID，建议只用小写英文、数字和连字符
+ *   title       页面标题
+ *   description 可选简介
+ *   src         视频路径（推荐 MP4 / H.264 + AAC）
+ *   poster      可选封面图路径
  */
 window.NFC_VIDEOS = {
   siteTitle: "我的视频",
-  subtitle: "扫码即可观看",
+  defaultId: "lcr1",
   videos: [
-    { title: "视频 1", src: "videos/lcr1-h264.mp4" }
-    // 继续添加：
-    // { title: "视频 2", src: "videos/2.mp4" },
+    { id: "lcr1", title: "视频 1", src: "videos/lcr1-h264.mp4" }
+
+    // 添加第二个视频后，对应卡片写 ?v=video-2：
+    // { id: "video-2", title: "视频 2", src: "videos/2.mp4" },
   ]
 };
