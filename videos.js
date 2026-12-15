@@ -27,6 +27,18 @@ window.NFC_VIDEOS = {
     { id: "lcr6", src: "videos/lcr6.mp4" },
     { id: "lcr7", src: "videos/lcr7.mp4" },
     { id: "lcr8", src: "videos/lcr8.mp4" },
-    { id: "lcr9", src: "videos/lcr9.mp4" }
+    { id: "lcr9", src: "videos/lcr9.mp4" },
+    { id: "nzy1", src: "videos/nzy1.mp4" },
+    { id: "nzy2", src: "videos/nzy2.mp4" },
+    { id: "nzy3", src: "videos/nzy3.mp4" },
+    { id: "nzy4", src: "videos/nzy4.mp4" },
+    { id: "nzy5", src: "videos/nzy5.mp4" },
+    { id: "nzy6", src: "videos/nzy6.mp4" },
+    { id: "nzy7", src: "videos/nzy7.mp4" },
+    { id: "nzy8", src: "videos/nzy8.mp4" },
+    { id: "nzy9", src: "videos/nzy9.mp4" },
+    { id: "nzy10", src: "videos/nzy10.mp4" },
+    { id: "nzy11", src: "videos/nzy11.mp4" },
+    { id: "nzy12", src: "videos/nzy12.mp4" }
   ]
 };

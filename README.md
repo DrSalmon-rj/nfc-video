@@ -47,7 +47,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 
 ### 多张 NFC 卡对应不同视频
 
-当前共配置 9 个视频，每张卡写入带 `?v=视频id` 的网址即可：
+当前共配置 21 个视频，每张卡写入带 `?v=视频id` 的网址即可：
 
 | 视频 ID | 写入 NFC 的网址 |
 | --- | --- |
@@ -60,6 +60,18 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 | `lcr7` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr7` |
 | `lcr8` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr8` |
 | `lcr9` | `https://drsalmon-rj.github.io/nfc-video/?v=lcr9` |
+| `nzy1` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy1` |
+| `nzy2` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy2` |
+| `nzy3` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy3` |
+| `nzy4` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy4` |
+| `nzy5` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy5` |
+| `nzy6` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy6` |
+| `nzy7` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy7` |
+| `nzy8` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy8` |
+| `nzy9` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy9` |
+| `nzy10` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy10` |
+| `nzy11` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy11` |
+| `nzy12` | `https://drsalmon-rj.github.io/nfc-video/?v=nzy12` |
 
 - 不带 `?v=` 的 `https://drsalmon-rj.github.io/nfc-video/` 会播放 `defaultId` 指定的视频。
 - 只要 `id` 不变，以后替换视频文件不用重新写卡；只有改 `id` 才需要重写。
