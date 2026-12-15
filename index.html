@@ -8,6 +8,7 @@
   <title>我的视频</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/background.jpg">
+  <link rel="preload" as="image" href="assets/background-nzy.jpg">
   <style>
     :root {
       color-scheme: light;
@@ -62,6 +63,16 @@
       mix-blend-mode: soft-light;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 160px 160px;
+    }
+
+    .theme-dark .backdrop {
+      filter: blur(10px) saturate(1.12) brightness(1.05);
+    }
+
+    .theme-dark .frost {
+      background:
+        radial-gradient(120% 95% at 50% 38%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, rgba(15, 11, 8, 0.34) 0%, rgba(15, 11, 8, 0.2) 52%, rgba(15, 11, 8, 0.3) 100%);
     }
 
     .stage {
@@ -278,6 +289,7 @@
       var player = document.getElementById("player");
       var videoError = document.getElementById("videoError");
       var unmuteBtn = document.getElementById("unmute");
+      var backdrop = document.querySelector(".backdrop");
 
       function deriveId(src, index) {
         var file = src.split("/").pop() || "";
@@ -294,7 +306,10 @@
         return {
           id: explicitId || deriveId(src, index),
           src: src,
-          poster: typeof item.poster === "string" ? item.poster.trim() : ""
+          poster: typeof item.poster === "string" ? item.poster.trim() : "",
+          background: typeof item.background === "string" ? item.background.trim() : "",
+          backgroundPosition: typeof item.backgroundPosition === "string" ? item.backgroundPosition.trim() : "",
+          theme: typeof item.theme === "string" ? item.theme.trim().toLowerCase() : ""
         };
       });
 
@@ -326,6 +341,24 @@
         }
       } else {
         current = findVideo(cfg.defaultId) || videos[0];
+      }
+
+      var selectedTheme = current.theme || (typeof cfg.theme === "string" ? cfg.theme.trim().toLowerCase() : "");
+      var isDarkTheme = selectedTheme === "dark";
+      document.documentElement.classList.toggle("theme-dark", isDarkTheme);
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", isDarkTheme ? "#17110d" : "#d8c5be");
+      }
+
+      var selectedBackground = current.background || (typeof cfg.background === "string" ? cfg.background.trim() : "");
+      if (backdrop && selectedBackground) {
+        backdrop.style.backgroundImage = 'url("' + selectedBackground + '")';
+      }
+
+      var selectedBackgroundPosition = current.backgroundPosition || (typeof cfg.backgroundPosition === "string" ? cfg.backgroundPosition.trim() : "");
+      if (backdrop && selectedBackgroundPosition) {
+        backdrop.style.backgroundPosition = selectedBackgroundPosition;
       }
 
       document.title = siteTitle;

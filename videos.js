@@ -14,6 +14,8 @@
  *   id      唯一 ID，建议只用小写英文、数字和连字符
  *   src     视频路径（推荐 MP4 / H.264 + AAC）
  *   poster  可选封面图路径
+ *   background 可选背景图路径；不写则使用页面默认背景
+ *   theme   可选，设为 "dark" 时使用深色磨砂背景层
  */
 window.NFC_VIDEOS = {
   siteTitle: "我的视频",
@@ -28,17 +30,17 @@ window.NFC_VIDEOS = {
     { id: "lcr7", src: "videos/lcr7.mp4" },
     { id: "lcr8", src: "videos/lcr8.mp4" },
     { id: "lcr9", src: "videos/lcr9.mp4" },
-    { id: "nzy1", src: "videos/nzy1.mp4" },
-    { id: "nzy2", src: "videos/nzy2.mp4" },
-    { id: "nzy3", src: "videos/nzy3.mp4" },
-    { id: "nzy4", src: "videos/nzy4.mp4" },
-    { id: "nzy5", src: "videos/nzy5.mp4" },
-    { id: "nzy6", src: "videos/nzy6.mp4" },
-    { id: "nzy7", src: "videos/nzy7.mp4" },
-    { id: "nzy8", src: "videos/nzy8.mp4" },
-    { id: "nzy9", src: "videos/nzy9.mp4" },
-    { id: "nzy10", src: "videos/nzy10.mp4" },
-    { id: "nzy11", src: "videos/nzy11.mp4" },
-    { id: "nzy12", src: "videos/nzy12.mp4" }
+    { id: "nzy1", src: "videos/nzy1.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy2", src: "videos/nzy2.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy3", src: "videos/nzy3.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy4", src: "videos/nzy4.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy5", src: "videos/nzy5.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy6", src: "videos/nzy6.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy7", src: "videos/nzy7.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy8", src: "videos/nzy8.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy9", src: "videos/nzy9.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy10", src: "videos/nzy10.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy11", src: "videos/nzy11.mp4", background: "assets/background-nzy.jpg", theme: "dark" },
+    { id: "nzy12", src: "videos/nzy12.mp4", background: "assets/background-nzy.jpg", theme: "dark" }
   ]
 };

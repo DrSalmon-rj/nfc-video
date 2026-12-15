@@ -15,7 +15,7 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
 | `index.html` | 单视频自动播放页面（毛玻璃卡片，按 `?v=视频id` 切换视频） |
 | `videos.js` | 视频配置（每个视频的 id、文件路径） |
 | `videos/` | 放网页使用的 H.264 视频文件和封面图 |
-| `assets/` | 背景图 `background.jpg`，替换同名文件即可更换背景 |
+| `assets/` | 背景图：默认 `background.jpg`，nzy 系列使用 `background-nzy.jpg` |
 | `.nojekyll` | 让 GitHub Pages 原样提供文件，不做 Jekyll 处理 |
 | `README.md` | 本说明 |
 
@@ -38,6 +38,8 @@ NFC 标签（一个网址） → 手机浏览器 → https://你的地址/ → �
    - `id`：这个视频的唯一 ID，建议只用小写英文、数字和连字符
    - `src`：视频文件路径（相对路径）
    - `poster`：可选封面图路径
+   - `background`：可选，该视频专用背景图路径；不写则使用默认背景
+   - `theme`：可选，设为 `dark` 时使用深色磨砂背景层；nzy1–nzy12 使用深色主题
    - `defaultId`：访问不带 `?v=` 的网址时默认播放的视频
    - `siteTitle`：浏览器标签页标题；页面只显示视频，不显示标题/简介
 
